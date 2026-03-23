@@ -1,0 +1,13 @@
+{
+  "$GMScript":"v1",
+  "%Name":"wgLoadRoom",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"wgLoadRoom",
+  "parent":{
+    "name":"Scripts",
+    "path":"folders/Scripts.yy",
+  },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}
