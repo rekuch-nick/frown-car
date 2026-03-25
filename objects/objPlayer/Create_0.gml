@@ -5,6 +5,7 @@ image_yscale = 4;
 
 xSpot = 0;
 ySpot = 0;
+zSpot = Map.ow;
 
 canGoOffEdge = true;
 

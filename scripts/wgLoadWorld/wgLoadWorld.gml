@@ -1,4 +1,4 @@
-function wgLoadWorld(){
+function wgLoadWorld(){ with(ww){
 	
 	wgBiomeMap();
 	wgWorldMap();
@@ -7,4 +7,4 @@ function wgLoadWorld(){
 	
 	
 	
-}
+}}

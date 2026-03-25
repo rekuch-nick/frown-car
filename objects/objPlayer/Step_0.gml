@@ -15,6 +15,7 @@ if(ww.state == State.title){
 
 if(x < 0 || y < 0 || x >= ww.roomWidth || y >= room_height){
 	with(objTile){ removeThis = true; }
+	with(objMob){ instance_destroy(); }
 	ww.state = State.scroll;
 	ww.xScroll = (x < 0) ? -1 : ((x >= ww.roomWidth) ? 1 : 0);
 	ww.yScroll = (y < 0) ? -1 : ((y >= room_height) ? 1 : 0);

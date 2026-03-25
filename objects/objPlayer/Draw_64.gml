@@ -14,3 +14,8 @@ for(var i=0; i<3; i++){
 
 
 drawBar(1032, 10, 240, 32, hp, hpMax, c_red, c_maroon, string(ceil(hp)));
+
+
+
+
+draw_text(1032, 400, string(xSpot) + ", " + string(ySpot) );
