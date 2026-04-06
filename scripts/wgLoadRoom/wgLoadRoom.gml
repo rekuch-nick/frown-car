@@ -5,7 +5,7 @@ function wgLoadRoom(xx, yy, xOff, yOff){ with(ww){
 	xOff *= ww.roomWidth;
 	yOff *= room_height;
 	
-	ww.f1 = imgFloorGrass;
+	ww.f1 = imgFloorSpace;
 	
 	ww.b1 = imgBlockBush;
 	ww.b2 = imgBlockRockBrown;
@@ -14,6 +14,9 @@ function wgLoadRoom(xx, yy, xOff, yOff){ with(ww){
 	
 	
 	ww.m1 = objMobSlime;
+	ww.m2 = objMobSkyJelly;
+	
+	ww.p1 = imgPlatformGreen;
 	
 	
 	for(var a=0; a<16; a++){ for(var b=0; b<12; b++){
@@ -37,7 +40,10 @@ function wgLoadRoom(xx, yy, xOff, yOff){ with(ww){
 			if(c == "r"){ ww.bmap[a, b - bb] = ww.b2; }
 			if(c == "["){ ww.bmap[a, b - bb] = ww.w1; }
 			
+			if(c == "-"){ ww.bmap[a, b - bb] = ww.p1; }
+			
 			if(c == "1"){ ww.mmap[a, b - bb] = ww.m1; }
+			if(c == "2"){ ww.mmap[a, b - bb] = ww.m2; }
 		}
 	}
 	
@@ -53,7 +59,10 @@ function wgLoadRoom(xx, yy, xOff, yOff){ with(ww){
 		}
 		
 		if(ww.bmap[a, b] != noone){
-			var s = instance_create_depth(a * 64, b * 64, ww.layerO, objBlock);
+			var o = objBlock;
+			if(ww.bmap[a, b] == ww.p1){ o = objPlatform; }
+			
+			var s = instance_create_depth(a * 64, b * 64, ww.layerO, o);
 			s.xSpot = a; s.ySpot = b;
 			s.depth = ww.layerO - s.y;
 			s.sprite_index = ww.bmap[a, b];
@@ -63,7 +72,11 @@ function wgLoadRoom(xx, yy, xOff, yOff){ with(ww){
 		
 		if(ww.mmap[a, b] != noone){
 			var s = instance_create_depth(a * 64 + 32, b * 64 + 32, ww.layerO, ww.mmap[a, b]);
-			s.depth = ww.layerO - s.y;
+			s.depth = ww.layerO;
+			s.spawnedInRoom = true;
+			if(s.sprite_height > 64){
+				s.y += 32;
+			}
 		}
 	}}
 	
@@ -76,6 +89,21 @@ function wgLoadRoom(xx, yy, xOff, yOff){ with(ww){
 			instance_destroy(m);
 		}
 		tries ++;
+	}
+	
+	
+	//respawn killed mobs
+	var r = 3;
+	for(var a=-r; a<=r; a++){
+		for(var b=-r; b<=r; b++){
+			if(a != -r && a != r && b != -r && b != r){ continue; }
+			var aa = a + pc.xSpot;
+			var bb = b + pc.ySpot;
+			if(!inBoundsMap(aa, bb)){ continue; }
+			
+			mobKillCount[aa, bb] = 0;
+			mobKillCountUG[aa, bb] = 0;
+		}
 	}
 	
 	

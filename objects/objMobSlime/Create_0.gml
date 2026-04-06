@@ -2,7 +2,7 @@ event_inherited();
 
 
 
-
+turnOnBumpAndJumpChance = 100;
 
 moveSpeed = 2;
 

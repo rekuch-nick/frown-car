@@ -1,6 +1,16 @@
-function spellCast(){
+function spellCast(spl){
 	
-	justSummonedAniTimer = 22;
-	instance_create_depth(x, y + 32, depth - 1, objAlyClown);
+	if(spl == noone){ return; }
+	
+	
+	if(spl.placeObjOnMe){
+		instance_create_depth(x, y, ww.layerE, spl.obj);
+		icd = spl.cd;
+	}
+	
+	if(spl.img == imgPlayerShield){
+		shieldBlockTime = 2;
+	}
+	
 
 }

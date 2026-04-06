@@ -33,8 +33,8 @@
   "resourceVersion":"2.0",
   "solid":false,
   "spriteId":{
-    "name":"imgMobSLime",
-    "path":"sprites/imgMobSLime/imgMobSLime.yy",
+    "name":"imgMobSlime",
+    "path":"sprites/imgMobSlime/imgMobSlime.yy",
   },
   "spriteMaskId":null,
   "visible":true,

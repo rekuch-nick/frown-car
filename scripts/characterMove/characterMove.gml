@@ -6,6 +6,7 @@ function characterMove(xs, ys){
 		x += dir;
 		if(charInBlock()){
 			x -= dir;
+			xBumped = dir;
 			break;
 		}
 	}
@@ -14,12 +15,23 @@ function characterMove(xs, ys){
 	dir = sign(ys);
 	for(var i=0; i<abs(ys); i++){
 		y += dir;
+		
+		if(dir > 0){
+			if(charOnGround()){
+				yBumped = dir;
+				break;
+			}
+		} 
+		
 		if(charInBlock()){
 			y -= dir;
+			yBumped = dir;
 			break;
 		}
+		
+		
 	}
-	depth = ww.layerO - (y + height);
+	//depth = ww.layerO - (y + height);
 	
 }
 

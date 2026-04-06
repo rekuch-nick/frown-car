@@ -41,14 +41,14 @@ function input(){
 	holdingA = keyboard_check(vk_space) || gamepad_button_check(pc.gamepadID, gp_face1);
 	pressedA = keyboard_check_pressed(vk_space) || gamepad_button_check_pressed(gamepadID, gp_face1);
 	
-	holdingB = keyboard_check(ord("1")) || gamepad_button_check(pc.gamepadID, gp_face2);
-	pressedB = keyboard_check_pressed(ord("1")) || gamepad_button_check_pressed(gamepadID, gp_face2);
+	holdingB = keyboard_check(ord("1")) || gamepad_button_check(pc.gamepadID, gp_face3);
+	pressedB = keyboard_check_pressed(ord("1")) || gamepad_button_check_pressed(gamepadID, gp_face3);
 	
-	holdingX = keyboard_check(ord("2")) || gamepad_button_check(pc.gamepadID, gp_face3);
-	pressedX = keyboard_check_pressed(ord("2")) || gamepad_button_check_pressed(gamepadID, gp_face3);
+	holdingX = keyboard_check(ord("3")) || gamepad_button_check(pc.gamepadID, gp_face2);
+	pressedX = keyboard_check_pressed(ord("3")) || gamepad_button_check_pressed(gamepadID, gp_face2);
 	
-	holdingY = keyboard_check(ord("3")) || gamepad_button_check(pc.gamepadID, gp_face4);
-	pressedY = keyboard_check_pressed(ord("3")) || gamepad_button_check_pressed(gamepadID, gp_face4);
+	holdingY = keyboard_check(ord("2")) || gamepad_button_check(pc.gamepadID, gp_face4);
+	pressedY = keyboard_check_pressed(ord("2")) || gamepad_button_check_pressed(gamepadID, gp_face4);
 	
 	holdingStart = keyboard_check(vk_enter) || gamepad_button_check(pc.gamepadID, gp_start);
 	pressedStart = keyboard_check_pressed(vk_enter) || gamepad_button_check_pressed(pc.gamepadID, gp_start);

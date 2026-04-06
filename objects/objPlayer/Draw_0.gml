@@ -1,8 +1,9 @@
 if(ww.state == State.scroll){ return; }
 
 draw_self();
-if(justSummonedAniTimer > 0){
-	justSummonedAniTimer --;
-	//draw_sprite_stretched(imgPlayerCarDoorOpen, 0, x - sprite_width / 2, y - sprite_height / 2, 128, 128);
+
+if(shieldBlockTime > 0){
+	var a = x + (facing * 24);
+	drawSprite(imgPlayerShield, a, y + 8, 64, 64);
 }
 
